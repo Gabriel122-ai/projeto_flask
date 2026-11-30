@@ -112,11 +112,11 @@ def novo_disciplina():
 def salvar_disciplina():
     id_disciplina = request.form["id"]
     nome = request.form["nome"]
-    Email = request.form["email"]
-    Titulacao = request.form["titulacao"]
+    Email = request.form["carga_horaria"]
+    Titulacao = request.form["semestre"]
 
     if id_disciplina == "":
-        disciplina_service.cadastrar(nome, Email, Titulacao)
+        disciplina_service.cadastrar(nome, carga_horaria, semestre)
     # Próxima aula: se o id vier preenchido, editar o professor
     
     return redirect("/professor/")
