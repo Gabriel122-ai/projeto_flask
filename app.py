@@ -116,10 +116,10 @@ def salvar_disciplina():
     Titulacao = request.form["semestre"]
 
     if id_disciplina == "":
-        disciplina_service.cadastrar(nome, carga_horaria, semestre)
+        disciplina_service.cadastrar(nome,)
     # Próxima aula: se o id vier preenchido, editar o professor
     
-    return redirect("/professor/")
+    return redirect("/disciplina/")
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
     app.run(host="0.0.0.0", port=5000, debug=True)
