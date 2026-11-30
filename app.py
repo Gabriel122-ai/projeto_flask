@@ -94,7 +94,7 @@ def salvar_professor():
     Titulacao = request.form["titulacao"]
 
     if id_professor == "":
-        professor_service.cadastrar(nome, Email, Titulacao)
+       curso_service.cadastrar(id, nome, )
     # Próxima aula: se o id vier preenchido, editar o professor
     
     return redirect("/professor/")
