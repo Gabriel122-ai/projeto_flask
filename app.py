@@ -82,7 +82,7 @@ def salvar_curso():
     nome = request.form["nome"]
     area = request.form["area"]
     if id_curso == "":
-        curso_service.cadastrar(id, nome, area)
+        curso_service.cadastrar(id_curso, nome, area)
     # Próxima aula: se o id vier preenchido, editar o aluno
     return redirect("/curso/")
 
@@ -91,21 +91,34 @@ def listar_professores():
     professores = professor_service.listar()
     return render_template("professor/lista.html", professores=professores)
 
+
 @app.route("/professor/novo")
 def novo_professor():
     return render_template("professor/form.html", professor=None)
+
+
+@app.route("/professor/<int:id_professor>/editar")
+def editar_professor(id_professor):
+    professor = professor_service.buscar(id_professor)
+    if professor is None:
+        return redirect("/professor/")
+    return render_template("professor/form.html", professor=professor)
+
 
 @app.route("/professor/salvar", methods=["POST"])
 def salvar_professor():
     id_professor = request.form["id"]
     nome = request.form["nome"]
-    Email = request.form["email"]
-    Titulacao = request.form["titulacao"]
+    email = request.form["email"]
+    titulacao = request.form["titulacao"]
 
     if id_professor == "":
-       curso_service.cadastrar(id, nome, )
-    # Próxima aula: se o id vier preenchido, editar o professor
-    
+        professor_service.cadastrar(nome, email, titulacao)
+    else:
+        professor_service.editar(
+            int(id_professor), nome, email, titulacao
+        )
+
     return redirect("/professor/")
 
 if __name__ == "__main__":
