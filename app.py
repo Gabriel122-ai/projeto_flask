@@ -157,23 +157,25 @@ def editar_disciplina(id_disciplina):
         disciplina=disciplina
     )
 
+
 @app.route("/disciplina/salvar", methods=["POST"])
 def salvar_disciplina():
     id_disciplina = request.form["id"]
     nome = request.form["nome"]
-    carga_horaria = request.form["carga_horaria"]
-    professor = request.form["professor"]
+    cargahoraria = request.form["cargahoraria"]
+    semestre = request.form["semestre"]
 
     if id_disciplina == "":
         disciplina_service.cadastrar(
-            nome, carga_horaria, professor
+            nome, cargahoraria, semestre
         )
     else:
         disciplina_service.editar(
-            int(id_disciplina), nome, carga_horaria, professor
+            int(id_disciplina), nome, cargahoraria, semestre
         )
 
     return redirect("/disciplina/")
+
 
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
