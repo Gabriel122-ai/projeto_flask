@@ -6,5 +6,17 @@ lista_curso = [
     {"id": 3, "nome": "Tecnico em Eletrotecnica",
      "area": "Controle e Processos Industriais"},
 ]
+
 def listar():
-    return lista_curso 
+    return lista_curso
+
+def cadastrar(nome, area):
+    novo_id = len(lista_curso) + 1
+
+    curso = {
+        "id": novo_id,
+        "nome": nome,
+        "area": area
+    }
+
+    lista_curso.append(curso)
