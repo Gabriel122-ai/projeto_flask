@@ -27,3 +27,11 @@ def buscar(id_aluno):
         if aluno["id"] == id_aluno:
             return aluno
     return None
+
+def editar(id_aluno, nome, telefone, cidade):
+    aluno = buscar(id_aluno)
+    if aluno is not None:
+        aluno["nome"] = nome
+        aluno["telefone"] = telefone
+        aluno["cidade"] = cidade
+    return aluno
