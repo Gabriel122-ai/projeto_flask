@@ -133,6 +133,54 @@ def salvar_professor():
 
     return redirect("/professor/")
 
+@app.route("/disciplina/")
+def listar_disciplinas():
+    disciplinas = disciplina_service.listar()
+    return render_template(
+        "disciplina/lista.html",
+        disciplinas=disciplinas
+    )
+
+
+@app.route("/disciplina/novo")
+def nova_disciplina():
+    return render_template(
+        "disciplina/form.html",
+        disciplina=None
+    )
+
+
+@app.route("/disciplina/<int:id_disciplina>/editar")
+def editar_disciplina(id_disciplina):
+    disciplina = disciplina_service.buscar(id_disciplina)
+
+    if disciplina is None:
+        return redirect("/disciplina/")
+
+    return render_template(
+        "disciplina/form.html",
+        disciplina=disciplina
+    )
+
+
+@app.route("/disciplina/salvar", methods=["POST"])
+def salvar_disciplina():
+    id_disciplina = request.form["id"]
+    nome = request.form["nome"]
+    carga_horaria = request.form["carga_horaria"]
+    professor = request.form["professor"]
+
+    if id_disciplina == "":
+        disciplina_service.cadastrar(
+            nome, carga_horaria, professor
+        )
+    else:
+        disciplina_service.editar(
+            int(id_disciplina), nome, carga_horaria, professor
+        )
+
+    return redirect("/disciplina/")
+
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
     app.run(host="0.0.0.0", port=5000, debug=True)
