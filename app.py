@@ -105,6 +105,21 @@ def listar_disciplinas():
     return render_template("disciplina/lista_disciplina.html", disciplinas=disciplinas)
 
 @app.route("/disciplina/novo")
+def novo_disciplina():
+    return render_template("disciplina/form.html", disciplina=None)
+
+@app.route("/disciplina/salvar", methods=["POST"])
+def salvar_disciplina():
+    id_disciplina = request.form["id"]
+    nome = request.form["nome"]
+    Email = request.form["email"]
+    Titulacao = request.form["titulacao"]
+
+    if id_disciplina == "":
+        disciplina_service.cadastrar(nome, Email, Titulacao)
+    # Próxima aula: se o id vier preenchido, editar o professor
+    
+    return redirect("/professor/")
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
     app.run(host="0.0.0.0", port=5000, debug=True)
