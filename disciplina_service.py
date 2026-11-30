@@ -6,6 +6,3 @@ lista_disciplinas = [
 ]
 def listar():
     return lista_disciplinas
-
-def listar():
-    return lista_disciplinas

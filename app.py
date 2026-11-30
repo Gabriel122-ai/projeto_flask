@@ -79,8 +79,8 @@ def salvar_curso():
 
 @app.route("/professor/")
 def listar_professores():
-    professores = professor_service()
-    return render_template("professor/form.html", professor=None)
+    professores = professor_service.listar()
+    return render_template("professor/lista.html", professores=professores)
 
 @app.route("/professor/novo")
 def novo_professor():
@@ -104,6 +104,7 @@ def listar_disciplinas():
     disciplinas = disciplina_service.listar()
     return render_template("disciplina/lista_disciplina.html", disciplinas=disciplinas)
 
+@app.route("/disciplina/novo")
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
     app.run(host="0.0.0.0", port=5000, debug=True)
