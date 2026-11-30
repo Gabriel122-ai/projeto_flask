@@ -84,15 +84,18 @@ def editar_curso(id_curso):
         return redirect("/curso/")
     return render_template("curso/form.html", curso=curso)
 
+
 @app.route("/curso/salvar", methods=["POST"])
 def salvar_curso():
     id_curso = request.form["id"]
     nome = request.form["nome"]
-    area: str = request.form["area"]
+    area = request.form["area"]
+
     if id_curso == "":
-        curso_service.cadastrar(id_curso, nome, area)
+        curso_service.cadastrar(nome, area)
     else:
         curso_service.editar(int(id_curso), nome, area)
+
     return redirect("/curso/")
 
 @app.route("/professor/")
