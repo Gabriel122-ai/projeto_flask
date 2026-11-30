@@ -17,29 +17,29 @@
 
         <div class="card shadow-sm">
           <div class="card-body">
-            <form action="/discipina/salvar" method="post">
+            <form action="/disciplina/salvar" method="post">
 
               <!-- id: vazio no cadastro; preenchido na edição (próxima aula) -->
-              <input type="hidden" name="id" value="{{ discipina.id if discipina else '' }}">
+              <input type="hidden" name="id" value="{{ disciplina.id if disciplina else '' }}">
 			  
 			  
 
               <div class="mb-3">
                 <label for="nome" class="form-label">Nome</label>
                 <input type="text" class="form-control" id="nome" name="nome"
-                       value="{{ discipina.nome if discipina else '' }}" required>
+                       value="{{ disciplina.nome if disciplina else '' }}" required>
               </div>
 
               <div class="mb-3">
-                <label for="telefone" class="form-label">Telefone</label>
-                <input type="text" class="form-control" id="telefone" name="telefone"
-                       value="{{ discipina.telefone if discipina else '' }}" required>
+                <label for="cargahoraria" class="form-label">Carga Horária</label>
+                <input type="number" class="form-control" id="cargahoraria" name="cargahoraria"
+                       value="{{ disciplina.cargahoraria if disciplina else '' }}" required>
               </div>
 
               <div class="mb-3">
-                <label for="cidade" class="form-label">Cidade</label>
-                <input type="text" class="form-control" id="cidade" name="cidade"
-                       value="{{ disciplina.cidade if disciplina else '' }}" required>
+                <label for="semestre" class="form-label">Semestre</label>
+                <input type="number" class="form-control" id="semestre" name="semestre"
+                       value="{{ disciplina.semestre if disciplina else '' }}" required>
               </div>
 
 
