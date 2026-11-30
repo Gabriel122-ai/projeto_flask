@@ -76,6 +76,14 @@ def listar_cursos():
 def novo_curso():
     return render_template("curso/form.html", curso=None)
 
+
+@app.route("/curso/<int:id_curso>/editar")
+def editar_curso(id_curso):
+    curso = curso_service.buscar(id_curso)
+    if curso is None:
+        return redirect("/curso/")
+    return render_template("curso/form.html", curso=curso)
+
 @app.route("/curso/salvar", methods=["POST"])
 def salvar_curso():
     id_curso = request.form["id"]
@@ -83,7 +91,8 @@ def salvar_curso():
     area = request.form["area"]
     if id_curso == "":
         curso_service.cadastrar(id_curso, nome, area)
-    # Próxima aula: se o id vier preenchido, editar o aluno
+    else:
+        curso_service.editar(int(id_curso), nome, area)
     return redirect("/curso/")
 
 @app.route("/professor/")
