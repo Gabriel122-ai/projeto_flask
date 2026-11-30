@@ -61,7 +61,8 @@ def salvar_aluno():
     cidade = request.form["cidade"]
     if id_aluno == "":
         aluno_service.cadastrar(nome, telefone, cidade)
-    # Próxima aula: se o id vier preenchido, editar o aluno
+    else:
+        aluno_service.editar(id_aluno, nome, telefone, cidade)
 
     return redirect("/aluno/")
                            
