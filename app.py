@@ -59,10 +59,11 @@ def salvar_aluno():
     nome = request.form["nome"]
     telefone = request.form["telefone"]
     cidade = request.form["cidade"]
+
     if id_aluno == "":
         aluno_service.cadastrar(nome, telefone, cidade)
     else:
-        aluno_service.editar(id_aluno, nome, telefone, cidade)
+        aluno_service.editar(int(id_aluno), nome, telefone, cidade)
 
     return redirect("/aluno/")
                            
