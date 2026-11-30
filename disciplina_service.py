@@ -1,8 +1,19 @@
-lista_disciplinas = [
-    {"id": 1, "nome": "Programação Web", "carga_horaria": 80, "semestre": 1},
-    {"id": 2, "nome": "Banco de Dados", "carga_horaria": 80, "semestre": 2},
-    {"id": 3, "nome": "Redes", "carga_horaria": 80, "semestre": 3},
-    {"id": 4, "nome": "Inglês Técnico", "carga_horaria": 80, "semestre": 4}
+lista_disciplina = [
+    {"id": 1, "nome": "Programação Web", "cargahoraria": 80, "semestre": 1},
+    {"id": 2, "nome": "Banco de Dados", "cargahoraria": 80, "semestre": 2},
+    {"id": 3, "nome": "Redes", "cargahoraria": 80, "semestre": 3},
+    {"id": 4, "nome": "Inglês Técnico", "cargahoraria": 80, "semestre": 4}
 ]
 def listar():
-    return lista_disciplinas
+    return lista_disciplina
+
+def cadastrar(nome, cargahoraria, semestre):
+    # Sem banco de dados: o novo id é o id do último aluno + 1
+    if len(lista_disciplina) == 0:
+        novo_id = 1
+    else:
+        ultimo = lista_disciplina[-1]
+        novo_id = ultimo["id"] + 1
+    disciplina = {"id": novo_id, "nome": nome, "cargahoraria": cargahoraria, "semestre": semestre}
+    lista_disciplina.append(disciplina)
+    return disciplina
