@@ -12,11 +12,11 @@
     <div class="row justify-content-center">
       <div class="col-md-8 col-lg-6">
 
-        <h1 class="h3 mb-3">Formulário de Aluno</h1>
+        <h1 class="h3 mb-3">Formulário de disciplina</h1>
 
         <div class="card shadow-sm">
           <div class="card-body">
-            <form action="/aluno/salvar" method="post">
+            <form action="/disciplina_service.py" method="post">
 
               <!-- id: vazio no cadastro; preenchido na edição (próxima aula) -->
               <input type="hidden" name="id" value="{{ aluno.id if aluno else '' }}">
