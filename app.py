@@ -4,7 +4,9 @@ import curso_service
 import professor_service
 import disciplina_service
 
+
 app = Flask(__name__)
+
 
 @app.route("/")
 def index():
@@ -24,10 +26,9 @@ def idade(idade):
 
 @app.route("/disciplinas")
 def disciplinas():
-    lista = ["Programação Web", "Banco de Dados",
+    lista = ["Progamação Web", "Banco de Dados",
              "Redes", "Inglês Técnico"]
-    return render_template("disciplinas.html",
-                           disciplinas=lista)
+    return render_template("disciplinas.html", disciplinas=lista)
 
 @app.route("/tabuada/<int:n>")
 def tabuada(n):
@@ -42,9 +43,25 @@ def listar_alunos():
     alunos = aluno_service.listar()
     return render_template("aluno/listar.html", alunos=alunos)
 
+@app.route("/curso/")
+def listar_curso():
+    curso = curso_service.listar()
+    return render_template("curso/lista.html", curso=curso)
+
 @app.route("/aluno/novo")
 def novo_aluno():
     return render_template("aluno/form.html", aluno=None)
+
+
+
+
+
+@app.route("/aluno/<int:id_aluno>/editar")
+def editar_aluno(id_aluno):
+    aluno = aluno_service.buscar(id_aluno)
+    if aluno is None:
+        return redirect("/aluno/")
+    return render_template("aluno/form.html", aluno=aluno)
 
 @app.route("/aluno/salvar", methods=["POST"])
 def salvar_aluno():
@@ -52,53 +69,84 @@ def salvar_aluno():
     nome = request.form["nome"]
     telefone = request.form["telefone"]
     cidade = request.form["cidade"]
+
     if id_aluno == "":
         aluno_service.cadastrar(nome, telefone, cidade)
-    # Próxima aula: se o id vier preenchido, editar o aluno
-
+    
+    else:
+         aluno_service.editar(int(id_aluno), nome, telefone, cidade)
     return redirect("/aluno/")
-                           
-@app.route("/curso/")
-def listar_cursos():
-    cursos = curso_service.listar()
-    return render_template("curso/lista.html", cursos=cursos)
 
-@app.route("/curso/novo")
-def novo_curso():
-    return render_template("curso/form.html", curso=None)
 
-@app.route("/curso/salvar", methods=["POST"])
-def salvar_curso():
-    id_curso = request.form["id"]
-    nome = request.form["nome"]
-    area = request.form["area"]
-    if id_curso == "":
-        curso_service.cadastrar(id, nome, area)
-    # Próxima aula: se o id vier preenchido, editar o aluno
-    return redirect("/curso/")
+
+
 
 @app.route("/professor/")
-def listar_professores():
-    professores = professor_service.listar()
-    return render_template("professor/lista.html", professores=professores)
+def listar_professor():
+    professor = professor_service.listar()
+    return render_template("professor/list.html", professor=professor)
 
-@app.route("/professor/novo")
-def novo_professor():
-    return render_template("professor/form.html", professor=None)
+
 
 @app.route("/professor/salvar", methods=["POST"])
 def salvar_professor():
     id_professor = request.form["id"]
     nome = request.form["nome"]
-    Email = request.form["email"]
-    Titulacao = request.form["titulacao"]
+    email = request.form["email"]
+    titulação = request.form["titulacao"]
+
 
     if id_professor == "":
-       curso_service.cadastrar(id, nome, )
-    # Próxima aula: se o id vier preenchido, editar o professor
-    
+        professor_service.cadastrar(nome, email, titulação)
+    # Próxima aula: se o id vier preenchido, editar o aluno
+
+
     return redirect("/professor/")
+
+
+
+
+@app.route("/professor/novo")
+def novo_professor():
+    return render_template("professor/forme.html", professor=None)
+
+
+
+@app.route("/disciplina/")
+def listar_disciplina():
+    disciplina = disciplina_service.listar()
+    return render_template("disciplina/disciplina_listar.html", disciplina=disciplina)
+
+
+
+@app.route("/disciplina/salvar", methods=["POST"])
+def salvar_disciplina():
+    id_disciplina = request.form["id"]
+    nome = request.form["nome"]
+    cargahoraria = request.form["cargahoraria"]
+    semestre = request.form["semestre"]
+
+
+    if id_disciplina == "":
+        disciplina_service.cadastrar(nome, cargahoraria, semestre)
+    # Próxima aula: se o id vier preenchido, editar o aluno
+
+
+    return redirect("/disciplina/")
+
+
+
+
+
+@app.route("/disciplina/novo")
+def novo_disciplina():
+    return render_template("disciplina/former.html", disciplina=None)
+
+
+
+
 
 if __name__ == "__main__":
     # host=0.0.0.0 permite o encaminhamento da porta no Codespaces.
     app.run(host="0.0.0.0", port=5000, debug=True)
+
