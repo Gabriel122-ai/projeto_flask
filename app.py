@@ -88,7 +88,7 @@ def editar_curso(id_curso):
 def salvar_curso():
     id_curso = request.form["id"]
     nome = request.form["nome"]
-    area = request.form["area"]
+    area: str = request.form["area"]
     if id_curso == "":
         curso_service.cadastrar(id_curso, nome, area)
     else:
