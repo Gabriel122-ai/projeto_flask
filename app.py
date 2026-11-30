@@ -2,7 +2,6 @@ from flask import Flask, render_template, request, redirect
 import aluno_service
 import curso_service
 import professor_service
-import disciplina_service
 
 app = Flask(__name__)
 
