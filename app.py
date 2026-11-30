@@ -103,11 +103,9 @@ def listar_professores():
     professores = professor_service.listar()
     return render_template("professor/lista.html", professores=professores)
 
-
 @app.route("/professor/novo")
 def novo_professor():
     return render_template("professor/form.html", professor=None)
-
 
 @app.route("/professor/<int:id_professor>/editar")
 def editar_professor(id_professor):
@@ -115,7 +113,6 @@ def editar_professor(id_professor):
     if professor is None:
         return redirect("/professor/")
     return render_template("professor/form.html", professor=professor)
-
 
 @app.route("/professor/salvar", methods=["POST"])
 def salvar_professor():
@@ -141,14 +138,12 @@ def listar_disciplinas():
         disciplinas=disciplinas
     )
 
-
 @app.route("/disciplina/novo")
 def nova_disciplina():
     return render_template(
         "disciplina/form.html",
         disciplina=None
     )
-
 
 @app.route("/disciplina/<int:id_disciplina>/editar")
 def editar_disciplina(id_disciplina):
@@ -161,7 +156,6 @@ def editar_disciplina(id_disciplina):
         "disciplina/form.html",
         disciplina=disciplina
     )
-
 
 @app.route("/disciplina/salvar", methods=["POST"])
 def salvar_disciplina():
