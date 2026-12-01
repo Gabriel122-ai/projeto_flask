@@ -32,18 +32,26 @@
           </thead>
           <tbody>
             {% for disciplina in disciplinas %}
-            <tr>
-              <td>{{ disciplina.id }}</td>
-              <td>{{ disciplina.nome }}</td>
-              <td>{{ disciplina.cargahoraria }}</td>
-              <td>{{ disciplina.semestre }}</td>
-            </tr>
-            {% else %}
-            <tr>
-              <td colspan="4" class="text-center">Nenhuma disciplina cadastrada.</td>
-            </tr>
-            {% endfor %}
-          </tbody>
+  <tr>
+    <td>{{ disciplina.id }}</td>
+    <td>{{ disciplina.nome }}</td>
+    <td>{{ disciplina.cargahoraria }}</td>
+    <td>{{ disciplina.semestre }}</td>
+    <td>
+      <a href="/disciplina/{{ disciplina.id }}/editar"
+         class="btn btn-warning btn-sm">
+        Editar
+      </a>
+    </td>
+  </tr>
+  {% else %}
+  <tr>
+    <td colspan="5" class="text-center">
+      Nenhuma disciplina cadastrada.
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
         </table>
       </div>
     </div>
